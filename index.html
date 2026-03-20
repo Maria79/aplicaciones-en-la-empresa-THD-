@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tema 7 · Aplicaciones en la Empresa · Digitalización</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0ede8;
+    --paper: #faf8f4;
+    --dark: #1a1a2e;
+    --dark2: #16213e;
+    --red: #e63946;
+    --orange: #f4a261;
+    --green: #2a9d8f;
+    --blue: #457b9d;
+    --yellow: #e9c46a;
+    --muted: #6b6f7a;
+    --border: #d4cfc7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Outfit', sans-serif;
+    width: 920px;
+    margin: 0 auto;
+    padding: 0 0 60px;
+    color: var(--dark);
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--dark);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-top {
+    background: var(--red);
+    padding: 10px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header-top span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 2px;
+  }
+  .header-body {
+    padding: 50px 50px 44px;
+    position: relative;
+  }
+  .header-body::after {
+    content: '⚠';
+    position: absolute;
+    right: 50px;
+    top: 30px;
+    font-size: 120px;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+  }
+  .ra-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--red);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: 1px solid var(--red);
+    display: inline-block;
+    padding: 4px 14px;
+    margin-bottom: 18px;
+  }
+  .header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 68px;
+    color: #fff;
+    line-height: 0.95;
+    letter-spacing: 2px;
+  }
+  .header h1 .accent { color: var(--red); }
+  .header-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 14px;
+    max-width: 560px;
+    line-height: 1.6;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+  }
+  .tags span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 4px 12px;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
+  }
+
+  /* ── WRAPPER ── */
+  .wrap {
+    padding: 0 30px;
+  }
+
+  /* ── BLOCK ── */
+  .block {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    margin-top: 16px;
+    overflow: hidden;
+  }
+  .block-header {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .block-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--paper);
+    background: var(--dark);
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .block-title {
+    padding: 0 22px;
+    flex: 1;
+  }
+  .block-title h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 1px;
+    color: var(--dark);
+  }
+  .block-title p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1px;
+  }
+  .block-body {
+    padding: 24px 26px;
+  }
+
+  /* color accents */
+  .b-red .block-num { background: var(--red); }
+  .b-green .block-num { background: var(--green); }
+  .b-blue .block-num { background: var(--blue); }
+  .b-orange .block-num { background: var(--orange); color: var(--dark); }
+  .b-dark2 .block-num { background: var(--dark2); }
+
+  /* ── THD TABLE ── */
+  .thd-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .thd-table tr {
+    border-bottom: 1px solid var(--border);
+  }
+  .thd-table tr:last-child { border-bottom: none; }
+  .thd-table td {
+    padding: 12px 14px;
+    font-size: 13px;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  .thd-table td:first-child {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--dark);
+    width: 200px;
+    border-right: 2px solid var(--border);
+    background: rgba(0,0,0,0.02);
+  }
+  .thd-table td:first-child .icon { font-size: 18px; display: block; margin-bottom: 4px; }
+  .thd-table td:last-child { color: var(--muted); }
+  .thd-table td strong { color: var(--dark); }
+
+  /* ── EXAMPLES ── */
+  .example-box {
+    background: var(--bg);
+    border-left: 4px solid var(--orange);
+    padding: 14px 18px;
+    margin-top: 16px;
+    border-radius: 0 4px 4px 0;
+  }
+  .example-box .ex-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--orange);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .example-box p { font-size: 12px; color: var(--muted); line-height: 1.7; }
+  .example-box ul { padding-left: 16px; }
+  .example-box ul li { font-size: 12px; color: var(--muted); line-height: 1.7; }
+  .example-box ul li strong { color: var(--dark); }
+
+  /* ── RISKS ── */
+  .risks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .risk-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--red);
+    padding: 14px 16px;
+  }
+  .risk-card h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 6px;
+  }
+  .risk-card p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  .vuln-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .vuln-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+  .vuln-item .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    background: var(--dark);
+    color: #fff;
+    padding: 3px 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+  .vuln-item p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* ── HACKER vs CIBERDELINCUENTE ── */
+  .hacker-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .hc-card {
+    padding: 18px;
+    border: 1px solid var(--border);
+  }
+  .hc-card.white { background: var(--bg); border-top: 3px solid var(--green); }
+  .hc-card.black { background: var(--dark); border-top: 3px solid var(--red); }
+  .hc-card h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .hc-card.white h4 { color: var(--green); }
+  .hc-card.black h4 { color: var(--red); }
+  .hc-card p { font-size: 12px; line-height: 1.6; }
+  .hc-card.white p { color: var(--muted); }
+  .hc-card.black p { color: rgba(255,255,255,0.6); }
+
+  /* ── CIBERDELINCUENCIA ── */
+  .cyber-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .cyber-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 16px;
+  }
+  .cyber-card h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cyber-card h4 span { font-size: 18px; }
+  .cyber-card p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  .anonymous-box {
+    background: var(--dark);
+    border-left: 4px solid var(--red);
+    padding: 16px 20px;
+    margin-top: 14px;
+    grid-column: 1 / -1;
+  }
+  .anonymous-box .ex-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--red);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+  .anonymous-box p { font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.7; }
+
+  /* ── DATOS Y PRECIO ── */
+  .price-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .price-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 18px;
+  }
+  .price-card h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+  .price-card p { font-size: 12px; color: var(--muted); line-height: 1.7; }
+  .price-highlight {
+    background: var(--dark);
+    color: #fff;
+    padding: 4px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    display: inline-block;
+    margin: 4px 2px;
+  }
+  .price-highlight.high { background: var(--red); }
+  .price-highlight.mid { background: var(--orange); color: var(--dark); }
+  .price-highlight.low { background: var(--green); }
+
+  /* ── CIBERSEGURIDAD ── */
+  .cyber-sec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .cs-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-bottom: 3px solid var(--green);
+    padding: 16px;
+    text-align: center;
+  }
+  .cs-card .cs-icon { font-size: 28px; margin-bottom: 8px; }
+  .cs-card h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--green);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .cs-card p { font-size: 11px; color: var(--muted); line-height: 1.6; }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .tip {
+    background: var(--dark);
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .tip .t-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: var(--green);
+    display: block;
+    line-height: 1;
+  }
+  .tip p {
+    font-size: 10px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  /* ── CISO ── */
+  .ciso-box {
+    background: var(--dark2);
+    padding: 20px 24px;
+    margin-top: 14px;
+    border-left: 4px solid var(--blue);
+  }
+  .ciso-box .ciso-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--blue);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+  .ciso-box .ciso-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+  .ciso-functions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ciso-functions span {
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 5px 12px;
+    line-height: 1.4;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin: 30px 30px 0;
+    padding: 16px 24px;
+    background: var(--dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 2px;
+  }
+  .footer span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--red);
+    letter-spacing: 2px;
+  }
+
+  /* ── IoP ── */
+  .iop-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    padding: 16px 18px;
+    margin-top: 14px;
+  }
+  .iop-box h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .iop-box p { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+  /* ── EMPRESA DIGITAL ── */
+  .digital-intro {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 18px;
+    padding: 14px 18px;
+    background: var(--bg);
+    border-left: 3px solid var(--dark);
+  }
+  .digital-intro strong { color: var(--dark); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <span>RA5 · DIGITALIZACIÓN · CFGS</span>
+    <span>TEMA 7 · APLICACIONES EN LA EMPRESA</span>
+  </div>
+  <div class="header-body">
+    <div class="ra-badge">RESULTADO DE APRENDIZAJE 5</div>
+    <h1>DATOS, SEGURIDAD<br>Y <span class="accent">CIBERSEGURIDAD</span><br>EN LA EMPRESA</h1>
+    <p class="header-sub">Evalúa la importancia de los datos y su protección en una economía digital globalizada, definiendo sistemas de seguridad tanto a nivel de equipo/sistema como globales.</p>
+    <div class="tags">
+      <span>EMPRESA DIGITAL</span>
+      <span>THD</span>
+      <span>RIESGOS</span>
+      <span>CIBERDELINCUENCIA</span>
+      <span>VALOR DE LOS DATOS</span>
+      <span>CIBERSEGURIDAD</span>
+      <span>CISO</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- BLOQUE 1: EMPRESA DIGITAL -->
+  <div class="block b-red">
+    <div class="block-header">
+      <div class="block-num">1</div>
+      <div class="block-title">
+        <h2>¿Cuándo es Digital una Empresa?</h2>
+        <p>TECNOLOGÍAS DE ALTO DESEMPEÑO (THD) EN LA EMPRESA</p>
+      </div>
+    </div>
+    <div class="block-body">
+      <div class="digital-intro">
+        Las empresas se digitalizan cuando adoptan tecnologías en <strong>todas las etapas</strong> de su proceso productivo (fabricación, gestión, finanzas, RRHH, marketing, atención al cliente…) con el objetivo de mejorar su <strong>eficiencia y competitividad</strong>. No consiste en cambios radicales sino en una <strong>adopción gradual</strong>.
+      </div>
+      <table class="thd-table">
+        <tr>
+          <td><span class="icon">🖥️</span>Mejora la productividad en el trabajo de oficina</td>
+          <td>La <strong>ofimática</strong> incluye herramientas, software y técnicas para crear y almacenar información: procesadores de texto, hojas de cálculo y presentaciones.</td>
+        </tr>
+        <tr>
+          <td><span class="icon">💬</span>Mejora la experiencia del cliente</td>
+          <td>Herramientas que permiten interactuar con los clientes durante y después de la compra: <strong>CRM</strong>, plataformas de e-commerce con chatbots y redes sociales.</td>
+        </tr>
+        <tr>
+          <td><span class="icon">🤝</span>Implanta el trabajo colaborativo y a distancia</td>
+          <td>Herramientas para proyectos compartidos y teletrabajo: <strong>Google Workspace</strong>, Google Meet, Dropbox, Google Drive.</td>
+        </tr>
+        <tr>
+          <td><span class="icon">📊</span>Gestión empresarial para la toma de decisiones</td>
+          <td><strong>Big data y Business Intelligence</strong> para obtener información valiosa sobre el rendimiento empresarial. Plataformas de gestión de talento en la nube.</td>
+        </tr>
+        <tr>
+          <td><span class="icon">🏭</span>Fabricación / Producción</td>
+          <td>Fábricas inteligentes o <strong>Industria 4.0</strong>: brazos robóticos, máquinas con sensores e IA, drones para el reparto.</td>
+        </tr>
+        <tr>
+          <td><span class="icon">🔒</span>Software de seguridad</td>
+          <td>Programas para proteger sistemas y datos contra amenazas: <strong>Firewalls, Antivirus</strong> y sistemas de gestión de identidades.</td>
+        </tr>
+      </table>
+
+      <div class="example-box">
+        <div class="ex-label">EJEMPLO 1 · ESTUDIO DE ARQUITECTURA</div>
+        <ul>
+          <li><strong>Impresión 3D:</strong> prototipos y maquetas sin comprar sobre plano.</li>
+          <li><strong>Cámara y biometría facial:</strong> analizar expresiones de potenciales clientes frente a la maqueta.</li>
+          <li><strong>Software:</strong> análisis de datos y simulador de préstamos bancarios.</li>
+          <li><strong>Realidad aumentada:</strong> experiencia inmersiva para elegir muebles o visualizar la vivienda.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 2: THD EN DESARROLLO DE PRODUCTOS -->
+  <div class="block b-blue">
+    <div class="block-header">
+      <div class="block-num">2</div>
+      <div class="block-title">
+        <h2>Las THD en el Desarrollo de Productos</h2>
+        <p>IMPACTO EN EL PROCESO PRODUCTIVO</p>
+      </div>
+    </div>
+    <div class="block-body">
+      <div class="risks-grid">
+        <div class="risk-card" style="border-top-color: var(--blue);">
+          <h4 style="color:var(--blue);">⚡ Eficiencia</h4>
+          <p>Optimizan los procesos de diseño, fabricación y distribución, reducen costes y aceleran el tiempo de comercialización.</p>
+        </div>
+        <div class="risk-card" style="border-top-color: var(--blue);">
+          <h4 style="color:var(--blue);">😊 Experiencia del cliente</h4>
+          <p>Mejoran la experiencia del cliente, aumentan las ventas y la reputación de la empresa.</p>
+        </div>
+        <div class="risk-card" style="border-top-color: var(--blue);">
+          <h4 style="color:var(--blue);">🌱 Sostenibilidad</h4>
+          <p>Impacto ambiental sostenible e impulso de la competitividad e innovación en la industria.</p>
+        </div>
+        <div class="risk-card" style="border-top-color: var(--blue);">
+          <h4 style="color:var(--blue);">📦 Gestión de recursos</h4>
+          <p>Mejoran el seguimiento y la gestión de recursos y la cadena de suministro.</p>
+        </div>
+      </div>
+
+      <div class="example-box" style="border-left-color: var(--blue);">
+        <div class="ex-label" style="color:var(--blue);">EJEMPLO 2 · CADENA DE SUPERMERCADOS · BIG DATA</div>
+        <ul>
+          <li><strong>Gestión de inventario:</strong> datos en tiempo real (tráfico, clima, patrones de compra) para predecir la demanda.</li>
+          <li><strong>Personalización de ofertas:</strong> hábitos de compra para satisfacer al cliente y aumentar ventas.</li>
+          <li><strong>Previsión de la demanda:</strong> análisis predictivos para planificar producción y distribución.</li>
+          <li><strong>Previsión de pérdidas:</strong> identificación de patrones sospechosos como aumento de devoluciones.</li>
+        </ul>
+      </div>
+
+      <div class="example-box" style="border-left-color: var(--green); margin-top: 10px;">
+        <div class="ex-label" style="color:var(--green);">EJEMPLO 3 · ROBÓTICA EN CADENA HOTELERA</div>
+        <ul>
+          <li><strong>Recepción:</strong> robot para check-in y check-out de huéspedes.</li>
+          <li><strong>Servicio de habitaciones:</strong> entrega autónoma de artículos.</li>
+          <li><strong>Asistencia y orientación:</strong> información de instalaciones y atracciones turísticas.</li>
+          <li><strong>Entrega de equipaje, limpieza e interacción:</strong> automatización de tareas de mantenimiento y experiencias únicas.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 3: RIESGOS THD -->
+  <div class="block b-orange">
+    <div class="block-header">
+      <div class="block-num">3</div>
+      <div class="block-title">
+        <h2>Los Riesgos en las Tecnologías THD</h2>
+        <p>VULNERABILIDADES · HACKERS · IoP</p>
+      </div>
+    </div>
+    <div class="block-body">
+      <div class="vuln-list">
+        <div class="vuln-item">
+          <span class="tag" style="background:var(--red);">MALWARE Y VIRUS</span>
+          <p>Software malicioso diseñado para dañar o acceder a sistemas informáticos sin autorización.</p>
+        </div>
+        <div class="vuln-item">
+          <span class="tag" style="background:var(--orange); color:var(--dark);">PHISHING</span>
+          <p>Engaños a usuarios para obtener información confidencial mediante suplantación de identidad.</p>
+        </div>
+        <div class="vuln-item">
+          <span class="tag" style="background:var(--dark);">ATAQUES DoS</span>
+          <p>Denegación de servicio: sobrecargar el sistema o la red para que deje de funcionar correctamente.</p>
+        </div>
+        <div class="vuln-item">
+          <span class="tag" style="background:var(--dark2);">CONTRASEÑAS DÉBILES</span>
+          <p>Fallos en la autenticación y violaciones de datos que permiten accesos no autorizados a información personal o sensible.</p>
+        </div>
+        <div class="vuln-item">
+          <span class="tag" style="background:var(--muted);">MONITOREO NO AUTORIZADO</span>
+          <p>Recopilación de datos sin consentimiento del usuario.</p>
+        </div>
+      </div>
+
+      <div class="hacker-compare">
+        <div class="hc-card white">
+          <h4>🤍 HACKER</h4>
+          <p>Persona con habilidades en el manejo de computadoras que investiga un sistema informático para <strong>avisar de fallos</strong> y desarrollar técnicas de mejora.</p>
+        </div>
+        <div class="hc-card black">
+          <h4>🖤 CIBERDELINCUENTE</h4>
+          <p>Utiliza habilidades informáticas para <strong>cometer delitos</strong> como acceder a información confidencial de una empresa o persona recurriendo al malware, phishing o virus.</p>
+        </div>
+      </div>
+
+      <div class="iop-box">
+        <h4>📡 Internet de los Pagos (IoP)</h4>
+        <p>Posibilidad de que los dispositivos electrónicos realicen compras <strong>sin mediación humana</strong>. Ejemplos actuales: telepeajes Via-T en autopistas, pago por reconocimiento de matrícula en parkings. <strong>Inconveniente:</strong> vulnerabilidad para uso fraudulento, requiere grandes medidas de seguridad.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 4: CIBERDELINCUENCIA -->
+  <div class="block b-dark2">
+    <div class="block-header">
+      <div class="block-num">4</div>
+      <div class="block-title">
+        <h2>Ciberdelincuencia</h2>
+        <p>DARK WEB · PROTECCIÓN DE EMPRESAS · CISO</p>
+      </div>
+    </div>
+    <div class="block-body">
+      <div class="digital-intro" style="border-left-color: var(--red);">
+        Delitos cometidos por Internet o con el uso de tecnologías digitales que <strong>vulneran la seguridad</strong> de empresas, usuarios e individuos mediante chantaje, fraude, ventas ilegales, robo de información o infección de equipos.
+      </div>
+
+      <div class="cyber-grid">
+        <div class="cyber-card">
+          <h4><span>🌑</span> La Dark / Deep Web</h4>
+          <p>Parte de Internet que oculta intencionalmente los motores de búsqueda, con direcciones IP enmascaradas y accesible solo con un navegador especial.</p>
+        </div>
+        <div class="cyber-card">
+          <h4><span>🏢</span> Protección de las Empresas</h4>
+          <p>Las empresas emiten comunicados alertando de ciberataques. Si los clientes declaran robo de datos, la empresa está obligada a <strong>pagar indemnización</strong> si no protegió correctamente los datos.</p>
+        </div>
+        <div class="anonymous-box">
+          <div class="ex-label">CASO · ANONYMOUS</div>
+          <p>Colectivo informal surgido en 2003, famoso por protestas online. Coordina ataques cibernéticos contra Gobiernos, empresas y agencias gubernamentales en defensa de la información libre y contra la censura. En 2012, al no ser una organización formal, era difícil confirmar la autenticidad de las noticias bajo su nombre.</p>
+        </div>
+        <div class="anonymous-box" style="border-left-color: var(--orange); margin-top: 10px; grid-column: 1/-1;">
+          <div class="ex-label" style="color:var(--orange);">CASO · MALWARE "I LOVE YOU"</div>
+          <p>Un universitario con problemas económicos envió un mail con el asunto "I love you" que propagó un virus que dañó cientos de equipos y generó miles de millones en pérdidas. El ciberdelincuente no fue condenado porque no existían leyes de malware. Posteriormente se promulgó la <strong style="color:rgba(255,255,255,0.8)">Ley de Comercio Electrónico</strong> para cubrir ese vacío legal.</p>
+        </div>
+      </div>
+
+      <div class="ciso-box">
+        <div class="ciso-title">EL CISO · DIRECTOR DE SEGURIDAD</div>
+        <div class="ciso-sub">CHIEF INFORMATION SECURITY OFFICER</div>
+        <p style="font-size:12px; color:rgba(255,255,255,0.5); margin-bottom:12px; line-height:1.6;">Cuando las empresas manejan información vulnerable de clientes (tarjetas de crédito, DNI…) deben contar con un perfil profesional que vele por la seguridad de dicha información.</p>
+        <div class="ciso-functions">
+          <span>✔ Garantiza la privacidad de los datos</span>
+          <span>✔ Hace efectivas las políticas de seguridad</span>
+          <span>✔ Educa y conciencia a la organización</span>
+          <span>✔ Garantiza el cumplimiento normativo</span>
+          <span>✔ Da respuesta rápida a incidentes</span>
+          <span>✔ Reporta sobre cuestiones de ciberseguridad</span>
+          <span>✔ Realiza investigaciones digitales</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 5: VALOR DE LOS DATOS -->
+  <div class="block">
+    <div class="block-header">
+      <div class="block-num" style="background:var(--yellow); color:var(--dark);">5</div>
+      <div class="block-title">
+        <h2>¿Es Gratis o Tiene un Precio?</h2>
+        <p>EL VALOR DE LOS DATOS EN LA ECONOMÍA DIGITAL</p>
+      </div>
+    </div>
+    <div class="block-body">
+      <div class="digital-intro" style="border-left-color: var(--yellow);">
+        ¿De dónde obtienen beneficios TikTok, Instagram, Gmail, Wallapop o Vinted? El precio por ciertos servicios gratuitos es ver anuncios personalizados según tus intereses. <strong>No eres el cliente porque no pagas, pero eres el producto porque se venden tus datos.</strong>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-card">
+          <h4>💰 ¿Cuánto valen tus datos?</h4>
+          <p>Tus datos tienen valor y el control de ellos es esencial para protegerte. La privacidad es un derecho y es necesario preocuparse por la exposición de datos personales, ya que son activos muy valiosos para los ciberdelincuentes.</p>
+          <div style="margin-top:12px;">
+            <p style="font-size:11px; font-weight:700; color:var(--dark); margin-bottom:6px;">Precio aproximado en el mercado negro:</p>
+            <span class="price-highlight high">Datos completos persona: ~1.000€</span>
+            <span class="price-highlight mid">Cuenta bancaria / PayPal: ~850€</span>
+            <span class="price-highlight low">DNI, carnet conducir, mail: 1–10€</span>
+          </div>
+        </div>
+        <div class="price-card">
+          <h4>🔓 Robo de datos</h4>
+          <p>La seguridad absoluta no existe: siempre que haya personas dedicadas a descubrir las debilidades de los sistemas informáticos, existirá el riesgo. Por eso las empresas contratan responsables de ciberseguridad.</p>
+          <p style="margin-top:10px; font-size:11px; color:var(--muted);"><strong>Tipos de fraude informático:</strong> fraude informático (87,4%), amenazas y coacciones (5,7%), falsificación informática (3,4%), acceso e interceptación ilícita (1,7%), delitos sexuales (0,5%).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 6: CIBERSEGURIDAD -->
+  <div class="block b-green">
+    <div class="block-header">
+      <div class="block-num">6</div>
+      <div class="block-title">
+        <h2>Ciberseguridad</h2>
+        <p>PREVENCIÓN · LOCALIZACIÓN · REACCIÓN</p>
+      </div>
+    </div>
+    <div class="block-body">
+      <div class="digital-intro" style="border-left-color: var(--green);">
+        Implementar <strong>medidas y tecnologías</strong> para prevenir, detectar y responder a amenazas cibernéticas en sistemas informáticos (virus, malware, phishing…) para asegurar la <strong>confidencialidad e integridad</strong> de la información digital.
+      </div>
+
+      <div class="cyber-sec-grid">
+        <div class="cs-card">
+          <div class="cs-icon">🛡️</div>
+          <h4>PREVENCIÓN</h4>
+          <p>Los usuarios deben estar alerta de futuras amenazas y prevenir futuros errores en seguridad.</p>
+        </div>
+        <div class="cs-card">
+          <div class="cs-icon">🔍</div>
+          <h4>LOCALIZACIÓN</h4>
+          <p>Instalar antivirus actualizado, controlar los puntos débiles del software y monitorizarlo para localizar vulnerabilidades.</p>
+        </div>
+        <div class="cs-card">
+          <div class="cs-icon">⚡</div>
+          <h4>REACCIÓN</h4>
+          <p>Equipos desconectados, pasar el antivirus, poner contraseñas nuevas, limpiar el sistema y valorar los daños.</p>
+        </div>
+      </div>
+
+      <p style="font-size:13px; font-weight:600; color:var(--dark); margin-bottom:10px;">10 buenas prácticas de seguridad</p>
+      <div class="tips-grid">
+        <div class="tip">
+          <span class="t-num">1</span>
+          <p>Apuesta por la información</p>
+        </div>
+        <div class="tip">
+          <span class="t-num">2</span>
+          <p>Redes wifi fiables</p>
+        </div>
+        <div class="tip">
+          <span class="t-num">3</span>
+          <p>Cuidado con enlaces sospechosos</p>
+        </div>
+        <div class="tip">
+          <span class="t-num">4</span>
+          <p>No piratees el software</p>
+        </div>
+        <div class="tip">
+          <span class="t-num">5</span>
+          <p>Instala un antivirus</p>
+        </div>
+        <div class="tip">
+          <span class="t-num">6</span>
+          <p>Mantente actualizado</p>
+        </div>
+        <div class="tip">
+          <span class="t-num">7</span>
+          <p>Cifra la información</p>
+        </div>
+        <div class="tip">
+          <span class="t-num">8</span>
+          <p>Realiza copias de seguridad</p>
+        </div>
+        <div class="tip">
+          <span class="t-num">9</span>
+          <p>Contraseñas seguras</p>
+        </div>
+        <div class="tip">
+          <span class="t-num">10</span>
+          <p>Aplica el sentido común</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>IES SAN MARCOS · TENERIFE · 1.º CFGS ASISTENCIA A LA DIRECCIÓN</p>
+  <span>DIGITALIZACIÓN · TEMA 7</span>
+</div>
+
+</body>
+</html>
